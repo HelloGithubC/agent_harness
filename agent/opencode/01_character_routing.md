@@ -9,6 +9,8 @@
 - `character/glm.md`
 - `character/kimi.md`
 - `character/minimax.md`
+- `character/claude.md`
+- `character/gpt.md`
 - `character/hunyuan.md`
 - `character/default.md`
 
@@ -21,6 +23,8 @@
 | GLM / 智谱系列模型（`glm-*`、`GLM-*`） | `glm.md` |
 | Kimi / 月之暗面系列模型（`kimi-*`、`moonshot-*`、`Kimi-*`） | `kimi.md` |
 | MiniMax / 海螺系列模型（`minimax-*`、`MiniMax-*`） | `minimax.md` |
+| Claude / Anthropic 系列模型（`claude-*`、`Claude-*`） | `claude.md` |
+| GPT / OpenAI 系列模型（`gpt-*`、`GPT-*`） | `gpt.md` |
 | 混元 / Hunyuan / Hy 系列模型（`hy*`、`HY*`、`Hy*`、`hunyuan*`、`Hunyuan*`） | `hunyuan.md` |
 | 其他模型或无法确定当前模型身份 | `default.md` |
 
