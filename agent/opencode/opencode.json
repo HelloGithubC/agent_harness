@@ -775,7 +775,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -796,7 +797,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -817,7 +819,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -838,7 +841,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -899,7 +903,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -920,7 +925,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -960,7 +966,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -981,7 +988,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -1002,7 +1010,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -1023,7 +1032,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -1044,7 +1054,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -1083,7 +1094,9 @@
             "name": "Kimi K3.1 Pro",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1102,7 +1115,10 @@
             "name": "Qwen3.8 Max",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video",
+                "pdf"
               ]
             },
             "limit": {
@@ -1121,7 +1137,9 @@
             "name": "MiniMax M3",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1140,7 +1158,10 @@
             "name": "GLM-5.3 Flash",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video",
+                "pdf"
               ]
             },
             "limit": {
@@ -1178,7 +1199,9 @@
             "name": "Kimi K3",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1197,7 +1220,9 @@
             "name": "Kimi K2.7 Code",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1235,7 +1260,9 @@
             "name": "Qwen3.7 Plus",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1254,7 +1281,9 @@
             "name": "Qwen3.6 Plus",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1273,7 +1302,9 @@
             "name": "Qwen3.8 Flash",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1331,7 +1362,8 @@
             "capabilities": {
               "input": [
                 "text",
-                "image"
+                "image",
+                "pdf"
               ]
             },
             "limit": {
@@ -1351,7 +1383,9 @@
             "name": "MiniMax M3.1 Flash",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video"
               ]
             },
             "limit": {
@@ -1370,7 +1404,10 @@
             "name": "GLM-5.3 FlashX",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image",
+                "video",
+                "pdf"
               ]
             },
             "limit": {
@@ -1389,7 +1426,8 @@
             "name": "Hunyuan 4",
             "capabilities": {
               "input": [
-                "text"
+                "text",
+                "image"
               ]
             },
             "limit": {
