@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "provider": "blsc",
+  "baseURL": "https://llmapi.blsc.cn/v1",
+  "sync": {
+    "mode": "manual",
+    "chatLikeOnly": true,
+    "allowedFamilies": [
+      "Qwen",
+      "GLM",
+      "DeepSeek",
+      "Kimi",
+      "MiniMax",
+      "Hunyuan"
+    ],
+    "cnyPerUsd": 6.8,
+    "deepseekUsePeakPricing": true
+  },
+  "pricingSources": {
+    "Qwen": "https://help.aliyun.com/zh/model-studio/model-pricing",
+    "GLM": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "DeepSeek": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "Kimi": "https://platform.kimi.ai/docs/pricing/chat",
+    "MiniMax": "https://platform.minimax.cn/docs/pricing/overview",
+    "Hunyuan": "https://tencentcloud.com/zh/document/product/1300/78937"
+  },
+  "groups": {
+    "Qwen": {
+      "family": "Qwen",
+      "models": [
+        "Qwen3.8-Flash",
+        "Qwen4-Max",
+        "Qwen3.8-Max"
+      ]
+    },
+    "GLM": {
+      "family": "GLM",
+      "models": [
+        "GLM-5.3",
+        "GLM-5.3-FlashX",
+        "GLM-5.3-Flash",
+        "GLM-5.4"
+      ]
+    },
+    "DeepSeek": {
+      "family": "DeepSeek",
+      "models": [
+        "DeepSeek-V4-Flash-0731",
+        "DeepSeek-V4-Pro-0813",
+        "DeepSeek-V4.1-Flash-1017"
+      ]
+    },
+    "Kimi": {
+      "family": "Kimi",
+      "models": [
+        "Kimi-K2.6",
+        "Kimi-K2.7",
+        "Kimi-K3.1-Pro",
+        "Kimi-K3.1-Pro-HighSpeed"
+      ]
+    },
+    "MiniMax": {
+      "family": "MiniMax",
+      "models": [
+        "MiniMax-M3.1-Flash",
+        "MiniMax-M3"
+      ]
+    },
+    "Hunyuan": {
+      "family": "Hunyuan",
+      "models": [
+        "Hy4",
+        "Hy4-Flash"
+      ]
+    }
+  },
+  "models": {
+    "Qwen3.8-Flash": {
+      "group": "Qwen",
+      "name": "Qwen3.8-Flash",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.117647,
+          "output": 0.397059,
+          "cache": {
+            "read": 0.011765,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Qwen4-Max": {
+      "group": "Qwen",
+      "name": "Qwen4-Max",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 1.470588,
+          "output": 4.411765,
+          "cache": {
+            "read": 0.147059,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Qwen3.8-Max": {
+      "group": "Qwen",
+      "name": "Qwen3.8-Max",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 1.764706,
+          "output": 5.294118,
+          "cache": {
+            "read": 0.176471,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "GLM-5.3": {
+      "group": "GLM",
+      "name": "GLM-5.3",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 1.176471,
+          "output": 4.117647,
+          "cache": {
+            "read": 0.294118,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "GLM-5.3-FlashX": {
+      "group": "GLM",
+      "name": "GLM-5.3-FlashX",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.294118,
+          "output": 1.029412,
+          "cache": {
+            "read": 0.083824,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "GLM-5.3-Flash": {
+      "group": "GLM",
+      "name": "GLM-5.3-Flash",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.117647,
+          "output": 0.411765,
+          "cache": {
+            "read": 0.033824,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "GLM-5.4": {
+      "group": "GLM",
+      "name": "GLM-5.4",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 1.176471,
+          "output": 4.117647,
+          "cache": {
+            "read": 0.294118,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "DeepSeek-V4-Flash-0731": {
+      "group": "DeepSeek",
+      "name": "DeepSeek-V4-Flash-0731",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.441176,
+          "output": 1.323529,
+          "cache": {
+            "read": 0.014706,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "DeepSeek-V4-Pro-0813": {
+      "group": "DeepSeek",
+      "name": "DeepSeek-V4-Pro-0813",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 1.323529,
+          "output": 3.970588,
+          "cache": {
+            "read": 0.044118,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "DeepSeek-V4.1-Flash-1017": {
+      "group": "DeepSeek",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 384000
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.294118,
+          "output": 1.176471,
+          "cache": {
+            "read": 0.005882,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Kimi-K2.6": {
+      "group": "Kimi",
+      "name": "Kimi-K2.6",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.95,
+          "output": 4,
+          "cache": {
+            "read": 0.16,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Kimi-K2.7": {
+      "group": "Kimi",
+      "name": "Kimi-K2.7",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.95,
+          "output": 4,
+          "cache": {
+            "read": 0.19,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Kimi-K3.1-Pro": {
+      "group": "Kimi",
+      "name": "Kimi-K3.1-Pro",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 2,
+          "output": 10,
+          "cache": {
+            "read": 0.2,
+            "write": 2
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Kimi-K3.1-Pro-HighSpeed": {
+      "group": "Kimi",
+      "name": "Kimi-K3.1-Pro-HighSpeed",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 4,
+          "output": 20,
+          "cache": {
+            "read": 0.2,
+            "write": 4
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "MiniMax-M3.1-Flash": {
+      "group": "MiniMax",
+      "name": "MiniMax-M3.1-Flash",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 524288
+      },
+      "variants": [
+        {
+          "id": "low",
+          "settings": {
+            "reasoningEffort": "low"
+          }
+        },
+        {
+          "id": "medium",
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        },
+        {
+          "id": "high",
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        },
+        {
+          "id": "xhigh",
+          "settings": {
+            "reasoningEffort": "xhigh"
+          }
+        },
+        {
+          "id": "max",
+          "settings": {
+            "reasoningEffort": "max"
+          }
+        }
+      ],
+      "cost": [
+        {
+          "input": 0.147059,
+          "output": 0.588235,
+          "cache": {
+            "read": 0.014706,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "MiniMax-M3": {
+      "group": "MiniMax",
+      "name": "MiniMax-M3",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 524288
+      },
+      "variants": [],
+      "cost": [
+        {
+          "input": 0.308824,
+          "output": 1.235294,
+          "cache": {
+            "read": 0.061765,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Hy4": {
+      "group": "Hunyuan",
+      "name": "Hy4",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1024000,
+        "output": 64000
+      },
+      "variants": [],
+      "cost": [
+        {
+          "input": 0.882353,
+          "output": 2.647059,
+          "cache": {
+            "read": 0.044118,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    },
+    "Hy4-Flash": {
+      "group": "Hunyuan",
+      "name": "Hy4-Flash",
+      "mode": "chat",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 1024000,
+        "output": 64000
+      },
+      "variants": [],
+      "cost": [
+        {
+          "input": 0.073529,
+          "output": 0.294118,
+          "cache": {
+            "read": 0.002941,
+            "write": 0
+          }
+        }
+      ],
+      "costStatus": "official",
+      "costCheckedAt": "2026-12-03",
+      "available": true,
+      "lastSeen": null
+    }
+  },
+  "lastSync": null
+}
