@@ -1,0 +1,119 @@
+# opencode 专用规则：插件化部署
+
+> **部署说明**：本文件描述 opencode 全局配置的插件化部署流程。`agent/opencode/opencode.json` 是配置模板，`blsc-plugin.tar.gz`、`openkodo-plugin.tar.gz` 是插件产物，二者需一起落到目标机器的全局配置目录后才生效。
+
+## 1. 部署目标
+
+| 来源（本仓库） | 目标（全局配置目录） |
+|---|---|
+| `agent/opencode/opencode.json` | `~/.config/opencode/opencode.json` |
+| `agent/opencode/blsc-plugin.tar.gz` | 解压到 `~/.config/opencode/plugins/`，得到 `plugins/blsc/` |
+| `agent/opencode/openkodo-plugin.tar.gz` | 解压到 `~/.config/opencode/plugins/`，得到 `plugins/openkodo/` |
+| `character/*.md` | `~/.config/opencode/character/`（见 `01_character_routing.md`） |
+| `rules/*.md` 与角色卡路由 | 并入 `~/.config/opencode/AGENTS.md` |
+
+Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
+
+## 2. 配置结构
+
+`opencode.json` 只保留两类内容：
+
+- `plugins`：插件清单，provider 与模型由插件在运行时注册，**不再手写 `providers` 块**。
+- `providers`：仅保留没有对应插件的直连 provider（当前为 `qwen-token-plan-cn`）。
+
+示例：
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "./plugins/blsc",
+    "./plugins/openkodo",
+    "opencode-cmd-provider"
+  ],
+  "providers": {
+    "qwen-token-plan-cn": { }
+  }
+}
+```
+
+相对路径以包含该条目的配置文件所在目录为基准解析，因此 `./plugins/blsc` 指向 `~/.config/opencode/plugins/blsc`。
+
+`plugins` 是 V2 字段，支持字符串包名与对象形式；旧的 `plugin` 字段（V1）仍被配置模式接受但已标记 deprecated，仅在兼容既有插件时保留，不要往里面新增条目。
+
+## 3. 部署步骤
+
+1. 复制配置：
+
+   ```powershell
+   Copy-Item D:\agent_harness\agent\opencode\opencode.json "$env:USERPROFILE\.config\opencode\opencode.json"
+   ```
+
+2. 解压插件到插件目录：
+
+   ```powershell
+   $plugins = "$env:USERPROFILE\.config\opencode\plugins"
+   New-Item -ItemType Directory -Path $plugins -Force | Out-Null
+   tar -xzf D:\agent_harness\agent\opencode\blsc-plugin.tar.gz   -C $plugins
+   tar -xzf D:\agent_harness\agent\opencode\openkodo-plugin.tar.gz -C $plugins
+   ```
+
+   解压后应为 `plugins/blsc/` 与 `plugins/openkodo/`，每个目录内含 `index.js`；`blsc` 另外带 `catalog.json`、`package.json`、`rpc.js`、`tui.js`、`pricing.mjs`、`gui-experimental.cjs`、`README.md`。
+
+3. 安装 Command Code 订阅插件：
+
+   ```powershell
+   opencode plugin add opencode-cmd-provider
+   ```
+
+   该命令从 npm 拉取并缓存插件，然后把条目写进全局 `opencode.json` 的 `plugins` 数组。它是唯一一个需要联网安装的插件，另外两个来自本地 tarball。
+
+4. 连接凭据（三选一按需执行）：
+
+   ```powershell
+   opencode auth list
+   ```
+
+   在 TUI 内执行 `/connect` 选择对应 provider 并粘贴 key，或设置环境变量（`BLSC_API_KEY`、`OPENKODO_API_KEY`、`COMMANDCODE_API_KEY`）。BLSC 与 OpenKodo 插件优先读取 OpenCode 存储的集成凭据，环境变量仅作自动化覆盖，不读取任何本地 key 文件。Command Code 插件还会复用 `~/.commandcode/auth.json` 中已有的 CLI 登录。
+
+5. 重载并校验：
+
+   ```powershell
+   opencode reload
+   opencode models
+   ```
+
+   `opencode models` 输出中应能看到 `blsc/`、`openkodo/`、`commandcode/` 三类前缀。
+
+## 4. 插件行为说明
+
+### blsc
+
+- 事实源是 `plugins/blsc/catalog.json`（当前 18 个模型），启动时不联网、不设定时器。
+- 手动维护使用 TUI 命令：`/blsc-sync`（dry-run）、`/blsc-sync update`（更新价格并删除已下线模型）、`/blsc-sync update <modelID>`（额外手工新增指定模型，需通过家族、chat 判定与探测请求）。
+- 价格只在命令执行时抓取，抓取失败的家族保留旧价格并标记 `costStatus: "stale"`。
+
+### openkodo
+
+- 启动时抓取 `https://api.openkodo.dev/api/public/models`，用实时目录覆盖 provider 的模型清单，默认每 30 分钟刷新一次（`OPENKODO_REFRESH_MINUTES`，设为 0 关闭）；实时目录中已消失的模型会被裁剪（`OPENKODO_PRUNE=0` 可改为并集）。
+- 抓取失败时保留配置/上次的模型清单作为离线兜底。
+- 不要改用 `opencode plugin add openkodo`：npm 上的 `openkodo@0.3.4` 的 V2 入口调用了 `ctx.provider.set` 与 `ctx.auth`，而 OpenCode 2.4.x 的插件上下文只提供 `provider.list/get/transform/reload`，结果能加载但注册不出任何 provider。本仓库的 tarball 是按 V2 transform API 写的本地实现。
+
+### opencode-cmd-provider
+
+- 由 `opencode plugin add opencode-cmd-provider` 安装，提供 `commandcode` provider 与 `[CMD]` 前缀模型，并附带终端侧边栏与桌面端的 Rate & usage 面板。
+- 更新用 `opencode plugin update`，之后仍需 `opencode reload`。
+- 卸载用 `opencode plugin remove opencode-cmd-provider`。
+
+## 5. 校验清单
+
+- `opencode plugin list` 能看到 `opencode-cmd-provider`。
+- `opencode models` 中三类前缀齐全，且 `blsc` 模型数等于 `catalog.json` 条目数。
+- `opencode auth list` 中 BLSC、Command Code、OpenKodo 显示 stored。
+- 改动配置后先 `opencode reload`；仅重开 TUI 不会重载后台服务已加载的插件，必要时用 `opencode service restart`。
+
+## 6. 维护约定
+
+- 新增或删除插件只改 `opencode.json` 的 `plugins` 数组；provider 的模型清单由插件负责，不要回填到 `providers`。
+- 本目录不保留插件的解压副本，插件源码只以 `*-plugin.tar.gz` 形式随仓库分发，避免目录版与 tarball 版本漂移。
+- 修改插件源码后重新打包：`tar -czf blsc-plugin.tar.gz -C <插件父目录> blsc`，并同步更新本文件中的文件清单。

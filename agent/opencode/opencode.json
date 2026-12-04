@@ -1,7 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "./plugins/blsc"
+    "./plugins/blsc",
+    "./plugins/openkodo",
+    "opencode-cmd-provider"
   ],
   "providers": {
     "qwen-token-plan-cn": {
