@@ -16,10 +16,9 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 
 ## 2. 配置结构
 
-`opencode.json` 只保留两类内容：
+`opencode.json` 只保留 `plugins` 一项：
 
 - `plugins`：插件清单，provider 与模型由插件在运行时注册，**不再手写 `providers` 块**。
-- `providers`：仅保留没有对应插件的直连 provider（当前为 `qwen-token-plan-cn`）。
 
 示例：
 
@@ -30,10 +29,7 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
     "./plugins/blsc",
     "./plugins/openkodo",
     "opencode-cmd-provider"
-  ],
-  "providers": {
-    "qwen-token-plan-cn": { }
-  }
+  ]
 }
 ```
 
