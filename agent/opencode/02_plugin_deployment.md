@@ -16,10 +16,9 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 
 ## 2. 配置结构
 
-`opencode.json` 只保留两类内容：
+`opencode.json` 只保留 `plugins` 一项：
 
 - `plugins`：插件清单，provider 与模型由插件在运行时注册，**不再手写 `providers` 块**。
-- `providers`：仅保留没有对应插件的直连 provider（当前为 `qwen-token-plan-cn`）。
 
 示例：
 
@@ -30,10 +29,7 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
     "./plugins/blsc",
     "./plugins/openkodo",
     "opencode-cmd-provider"
-  ],
-  "providers": {
-    "qwen-token-plan-cn": { }
-  }
+  ]
 }
 ```
 
@@ -96,8 +92,9 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 ### openkodo
 
 - 启动时抓取 `https://api.openkodo.dev/api/public/models`，用实时目录覆盖 provider 的模型清单，默认每 30 分钟刷新一次（`OPENKODO_REFRESH_MINUTES`，设为 0 关闭）；实时目录中已消失的模型会被裁剪（`OPENKODO_PRUNE=0` 可改为并集）。
-- 抓取失败时保留配置/上次的模型清单作为离线兜底。
-- 不要改用 `opencode plugin add openkodo`：npm 上的 `openkodo@0.3.4` 的 V2 入口调用了 `ctx.provider.set` 与 `ctx.auth`，而 OpenCode 2.4.x 的插件上下文只提供 `provider.list/get/transform/reload`，结果能加载但注册不出任何 provider。本仓库的 tarball 是按 V2 transform API 写的本地实现。
+- 抓取失败时保留配置/上次的模型清单作为离线兜底；此时 integration 注册不受影响，`/connect` 依旧可用。
+- 认证走 V2 `ctx.integration` 域（与 `opencode-cmd-provider` 的 `registerIntegration` 同款模式）：插件注册 `openkodo` integration，声明 `key`（label `OpenKodo API key`）与 `env`（`OPENKODO_API_KEY`）两种认证方式，provider 挂 `integrationID: "openkodo"`。`/connect` 可直接为 OpenKodo 存储 API key；存储凭据优先，环境变量仅在没有存储凭据时兜底。凭据由宿主注入 provider 请求设置，插件不读写任何本地 key 文件。
+- 不要改用 `opencode plugin add openkodo`：npm 上的 `openkodo@0.3.4` 的 V2 入口调用了 `ctx.provider.set` 与 `ctx.auth`，这两个在 V2 插件上下文中不存在（对应能力分别是 `provider.transform` 与 `ctx.integration`），结果能加载但注册不出任何 provider。本仓库的 tarball 是按 V2 transform/integration API 写的本地实现。
 
 ### opencode-cmd-provider
 
