@@ -1,0 +1,16 @@
+{
+  "subagent-default-model": {
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent|start_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/default_subagent_model.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
