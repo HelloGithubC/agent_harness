@@ -9,6 +9,7 @@
 | `agent/opencode/opencode.json` | `~/.config/opencode/opencode.json` |
 | `agent/opencode/blsc-plugin.tar.gz` | 解压到 `~/.config/opencode/plugins/`，得到 `plugins/blsc/` |
 | `agent/opencode/openkodo-plugin.tar.gz` | 解压到 `~/.config/opencode/plugins/`，得到 `plugins/openkodo/` |
+| `agent/opencode/character-routing-plugin.tar.gz` | 解压到 `~/.config/opencode/plugins/`，得到 `plugins/character-routing/` |
 | `character/*.md` | `~/.config/opencode/character/`（见 `01_character_routing.md`） |
 | `rules/*.md` 与角色卡路由 | 并入 `~/.config/opencode/AGENTS.md` |
 
@@ -29,6 +30,7 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
   "plugins": [
     "./plugins/blsc",
     "./plugins/openkodo",
+    "./plugins/character-routing",
     "opencode-cmd-provider"
   ]
 }
@@ -53,9 +55,10 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
    New-Item -ItemType Directory -Path $plugins -Force | Out-Null
    tar -xzf D:\agent_harness\agent\opencode\blsc-plugin.tar.gz   -C $plugins
    tar -xzf D:\agent_harness\agent\opencode\openkodo-plugin.tar.gz -C $plugins
+   tar -xzf D:\agent_harness\agent\opencode\character-routing-plugin.tar.gz -C $plugins
    ```
 
-   解压后应为 `plugins/blsc/` 与 `plugins/openkodo/`，每个目录内含 `index.js`；`blsc` 另外带 `catalog.json`、`package.json`、`rpc.js`、`tui.js`、`pricing.mjs`、`gui-experimental.cjs`、`README.md`。
+   解压后应为 `plugins/blsc/`、`plugins/openkodo/`、`plugins/character-routing/`；`blsc` 另外带 `catalog.json`、`package.json`、`rpc.js`、`tui.js`、`pricing.mjs`、`gui-experimental.cjs`、`README.md`，`character-routing` 仅含 `index.js`。
 
 3. 安装 Command Code 订阅插件：
 
@@ -96,6 +99,14 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 - 抓取失败时保留配置/上次的模型清单作为离线兜底；此时 integration 注册不受影响，`/connect` 依旧可用。
 - 认证走 V2 `ctx.integration` 域（与 `opencode-cmd-provider` 的 `registerIntegration` 同款模式）：插件注册 `openkodo` integration，声明 `key`（label `OpenKodo API key`）与 `env`（`OPENKODO_API_KEY`）两种认证方式，provider 挂 `integrationID: "openkodo"`。`/connect` 可直接为 OpenKodo 存储 API key；存储凭据优先，环境变量仅在没有存储凭据时兜底。凭据由宿主注入 provider 请求设置，插件不读写任何本地 key 文件。
 - 不要改用 `opencode plugin add openkodo`：npm 上的 `openkodo@0.3.4` 的 V2 入口调用了 `ctx.provider.set` 与 `ctx.auth`，这两个在 V2 插件上下文中不存在（对应能力分别是 `provider.transform` 与 `ctx.integration`），结果能加载但注册不出任何 provider。本仓库的 tarball 是按 V2 transform/integration API 写的本地实现。
+
+### character-routing
+
+- 在每次模型请求派发前，按该请求实际使用的 `providerID/modelID` 匹配角色卡并注入 system 部分；覆盖 agent 循环的所有请求（含工具续跑），标题生成与 compaction 摘要不受影响。
+- 路由表与匹配规则见 `01_character_routing.md` 第 2 节；卡片内容不进会话历史，compaction 无法冲刷，切换模型自动换卡。
+- 角色卡目录按优先级解析：环境变量 `CHARACTER_ROUTING_DIR` → 插件目录上两级的 `~/.config/opencode/character/` → `~/.config/opencode/character/`。
+- 每个唯一 `providerID/modelID` 首次解析时向 `plugins/character-routing/routing.log` 写入一条映射决策（未命中时附带 warning；插件 console 输出不会进入 `opencode.log`，该文件是唯一可靠审计路径）。
+- 修改角色卡或插件源码后需 `opencode reload` 清空缓存；插件注入失败时只记日志，不会中断模型请求。
 
 ### opencode-cmd-provider
 

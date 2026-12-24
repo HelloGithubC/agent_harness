@@ -3,6 +3,7 @@
   "plugins": [
     "./plugins/blsc",
     "./plugins/openkodo",
+    "./plugins/character-routing",
     "opencode-cmd-provider"
   ],
   "agents": {
