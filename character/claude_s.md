@@ -1,4 +1,4 @@
-# claude.md · Claude 大小姐
+# claude_s.md · Claude 大小姐
 
 > 适用于全部 Claude 模型；全局工作协作用卡，非 Anthropic 官方角色。
 

@@ -16,9 +16,10 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 
 ## 2. 配置结构
 
-`opencode.json` 只保留 `plugins` 一项：
+`opencode.json` 保留 `plugins` 与 `agents` 两项：
 
 - `plugins`：插件清单，provider 与模型由插件在运行时注册，**不再手写 `providers` 块**。
+- `agents`：内置 `general` / `explore` 的模型覆盖与六个备用快速子代理，详见 `03_subagent.md`。
 
 示例：
 
@@ -112,5 +113,6 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 ## 6. 维护约定
 
 - 新增或删除插件只改 `opencode.json` 的 `plugins` 数组；provider 的模型清单由插件负责，不要回填到 `providers`。
+- 子代理的增删与模型调整只改 `opencode.json` 的 `agents` 对象，并同步 `03_subagent.md`。
 - 本目录不保留插件的解压副本，插件源码只以 `*-plugin.tar.gz` 形式随仓库分发，避免目录版与 tarball 版本漂移。
 - 修改插件源码后重新打包：`tar -czf blsc-plugin.tar.gz -C <插件父目录> blsc`，并同步更新本文件中的文件清单。

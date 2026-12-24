@@ -5,7 +5,7 @@
 ## 1. 需复制的角色卡清单
 
 - `character/gemini.md`
-- `character/claude.md`
+- `character/claude_s.md`
 - `character/default.md`
 
 ## 2. 模型路由
@@ -13,7 +13,7 @@
 | 当前模型 | 读取角色卡 |
 |---|---|
 | Gemini 系列模型（`gemini-*`） | `gemini.md` |
-| Claude 系列模型（`claude-*`） | `claude.md` |
+| Claude 系列模型（`claude-*`） | `claude_s.md` |
 | 其他模型或无法确定当前模型身份 | `default.md` |
 
 ## 3. 使用边界

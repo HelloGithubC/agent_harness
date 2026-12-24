@@ -1,6 +1,8 @@
 # opencode 专用规则：角色卡路由
 
 > **部署与引入说明**：本文件是分散式规则模块，不直接作为 opencode 的最终全局配置文件。在目标机器上由 opencode 基于本文件将其并入/引入全局规则文件时，**必须同时将下方路由所需的角色卡文件（含 `default.md`）从仓库 `character/` 目录复制到 opencode 的全局配置目录中**，并将全局规则中的引用路径指向复制后的实际位置。
+>
+> **命名约定**：Claude 角色卡使用 `claude_s.md` 而非 `claude.md`，避免 OpenCode 的 `CLAUDE.md` 回退发现机制在大小写不敏感的文件系统上把角色卡当作项目指令默认注入。部署到全局 `character/` 目录时须保留该文件名。
 
 ## 1. 需复制的角色卡清单
 
@@ -9,7 +11,7 @@
 - `character/glm.md`
 - `character/kimi.md`
 - `character/minimax.md`
-- `character/claude.md`
+- `character/claude_s.md`
 - `character/gpt.md`
 - `character/gemini.md`
 - `character/grok.md`
@@ -25,7 +27,7 @@
 | GLM / 智谱系列模型（`glm-*`、`GLM-*`） | `glm.md` |
 | Kimi / 月之暗面系列模型（`kimi-*`、`moonshot-*`、`Kimi-*`） | `kimi.md` |
 | MiniMax / 海螺系列模型（`minimax-*`、`MiniMax-*`） | `minimax.md` |
-| Claude / Anthropic 系列模型（`claude-*`、`Claude-*`） | `claude.md` |
+| Claude / Anthropic 系列模型（`claude-*`、`Claude-*`） | `claude_s.md` |
 | GPT / OpenAI 系列模型（`gpt-*`、`GPT-*`） | `gpt.md` |
 | Gemini / Google 系列模型（`gemini-*`、`Gemini-*`） | `gemini.md` |
 | Grok / xAI 系列模型（`grok-*`、`Grok-*`） | `grok.md` |

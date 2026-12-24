@@ -4,5 +4,49 @@
     "./plugins/blsc",
     "./plugins/openkodo",
     "opencode-cmd-provider"
-  ]
+  ],
+  "agents": {
+    "general": {
+      "model": "opencode-go/deepseek-v4.1-flash"
+    },
+    "explore": {
+      "model": "opencode-go/deepseek-v4.1-flash"
+    },
+    "kimi-k3.2-flash": {
+      "description": "备用快速子代理（Go 订阅 Kimi K3.2 Flash）：多模态、1M 上下文，适合日常检索、多步调研与读码汇报",
+      "mode": "subagent",
+      "model": "opencode-go/kimi-k3.2-flash",
+      "system": "负责检索、读码与多步调研，把结论按要点汇报给主代理。不要编辑文件。"
+    },
+    "minimax-m3.1-flash": {
+      "description": "备用快速子代理（Go 订阅 MiniMax M3.1 Flash）：1M 上下文、可调思考深度，适合长文档分析与批量检索",
+      "mode": "subagent",
+      "model": "opencode-go/minimax-m3.1-flash",
+      "system": "负责检索、读码与多步调研，把结论按要点汇报给主代理。不要编辑文件。"
+    },
+    "qwen3.8-flash": {
+      "description": "备用快速子代理（Go 订阅 Qwen3.8 Flash）：视觉与文档理解见长，适合看图、读 PDF、批量搜索",
+      "mode": "subagent",
+      "model": "opencode-go/qwen3.8-flash",
+      "system": "负责检索、读码与多步调研，把结论按要点汇报给主代理。不要编辑文件。"
+    },
+    "glm-5.3-flash": {
+      "description": "备用快速子代理（Go 订阅 GLM-5.3-Flash）：高效编码与长上下文代理任务，适合轻量查询与快速验证",
+      "mode": "subagent",
+      "model": "opencode-go/glm-5.3-flash",
+      "system": "负责检索、读码与多步调研，把结论按要点汇报给主代理。不要编辑文件。"
+    },
+    "mimo-v2.6-flash": {
+      "description": "备用快速子代理（Go 订阅 MiMo-V2.6-Flash）：多模态省额度型，适合大批量并行搜索与自动化长上下文任务",
+      "mode": "subagent",
+      "model": "opencode-go/mimo-v2.6-flash",
+      "system": "负责检索、读码与多步调研，把结论按要点汇报给主代理。不要编辑文件。"
+    },
+    "hy4-flash": {
+      "description": "备用快速子代理（Go 订阅 Hy4 flash）：Go 目录中最省额度的 Flash，适合高频小查询与图片理解",
+      "mode": "subagent",
+      "model": "opencode-go/hy4-flash",
+      "system": "负责检索、读码与多步调研，把结论按要点汇报给主代理。不要编辑文件。"
+    }
+  }
 }
