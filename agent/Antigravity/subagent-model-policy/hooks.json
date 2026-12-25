@@ -2,7 +2,7 @@
   "subagent-default-model": {
     "PreToolUse": [
       {
-        "matcher": "invoke_subagent|start_subagent",
+        "matcher": "invoke_subagent|start_subagent|swarm",
         "hooks": [
           {
             "type": "command",

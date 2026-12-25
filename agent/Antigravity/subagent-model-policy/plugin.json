@@ -1,6 +1,6 @@
 {
   "name": "subagent-model-policy",
   "displayName": "Subagent Model Policy",
-  "description": "Defaults Antigravity subagents to Gemini Hydrogen (High) via global rule and PreToolUse hook fallback.",
-  "version": "1.0.0"
+  "description": "Defines Antigravity subagent delegation, de-persona boundaries, and defaults subagent/swarm models to Gemini Hydrogen (High) via global rule and PreToolUse hook fallback.",
+  "version": "1.1.0"
 }
