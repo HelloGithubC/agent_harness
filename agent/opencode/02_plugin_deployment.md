@@ -104,7 +104,10 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 ### character-routing
 
 - 在每次模型请求派发前，按该请求实际使用的 `providerID/modelID` 匹配角色卡并注入 system 部分；覆盖 agent 循环的所有请求（含工具续跑），标题生成与 compaction 摘要不受影响。
-- 路由表与匹配规则见 `01_character_routing.md` 第 2 节；卡片内容不进会话历史，compaction 无法冲刷，切换模型自动换卡。
+- 人格防陈旧（仅 opencode 侧，其他 agent 不适用）：
+  - `session.context` hook 每条 agent 循环请求都在卡片后追加「生效边界」声明（点名当前卡），并把短提醒附到最后一条 user 消息尾部（仅影响发出请求，不进持久化历史）；检测到会话内切换时声明升级为显式「旧模型+旧卡 → 新模型+新卡」，窗口状态持久化在插件目录 `switched.json`（跨 reload 保留），直到该会话发生 compaction 才关闭。切换事件写入 `routing.log`。
+  - 注册 `session.compaction` hook，向隐藏摘要请求注入规则，禁止摘要记录助手自称、语气、称呼、角色动作与人设描述，阻断旧人格经摘要固化。
+- 路由表与匹配规则见 `01_character_routing.md` 第 2 节；卡片正文不进历史，切换模型自动换卡。
 - 角色卡目录按优先级解析：环境变量 `CHARACTER_ROUTING_DIR` → 插件目录上两级的 `~/.config/opencode/character/` → `~/.config/opencode/character/`。
 - 每个唯一 `providerID/modelID` 首次解析时向 `plugins/character-routing/routing.log` 写入一条映射决策（未命中时附带 warning；插件 console 输出不会进入 `opencode.log`，该文件是唯一可靠审计路径）。
 - 修改角色卡或插件源码后需 `opencode reload` 清空缓存；插件注入失败时只记日志，不会中断模型请求。

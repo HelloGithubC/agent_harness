@@ -23,8 +23,11 @@
 
 角色卡**不**由模型自行读取文件加载，而是由全局插件 `plugins/character-routing` 在每次模型请求派发前注入 system 部分：
 
-- 触发点为插件注册的 `session.context` hook，覆盖 agent 循环的每一次模型请求（含工具续跑）；标题生成与 compaction 摘要走隐藏模型的独立 hook，不会被注入。
-- 卡片内容不进入会话历史，compaction 无法将其摘要冲刷；切换模型后，下一次请求按新的 `providerID/modelID` 重新解析，自动换卡。
+- 触发点为插件注册的 `session.context` hook，覆盖 agent 循环的每一次模型请求（含工具续跑）；标题生成与 compaction 摘要走隐藏模型的独立 hook，不会被注入角色卡本身。
+- 卡片正文不进入会话历史；但历史回放的 assistant 输出与 compaction 摘要仍会残留**切换前**的人设痕迹（自称、称呼、动作描写、摘要中的角色名），构成对当前卡片的 few-shot 压制。插件对此有两层防御，仅作用于 opencode：
+  1. **常驻生效边界 + 切换作废声明**：每次 agent 循环请求都在卡片后追加一条「生效边界」声明（点名当前卡 `文件（标题）`，声明历史与摘要中的旧人设一律作废）；并借 `event.messages` 在最后一条 user 消息文本尾部追加一段短提醒贴近生成点（只影响发出的请求，不写持久化历史）。若插件按 `sessionID` 跟踪到会话内模型切换，则声明升级为显式「旧模型+旧卡 → 新模型+新卡」，窗口状态写入插件目录 `switched.json` 跨 `opencode reload` 保留，直到该会话触发 compaction 才关闭（摘要已冲掉旧转写）。切换决策写入 `routing.log`。
+  2. **compaction 摘要规则**：插件另注册 `session.compaction` hook，向隐藏的摘要请求注入规则，禁止摘要记录助手的自称、语气、称呼、角色动作与人设描述（涉及助手只写「助手」），阻断旧人格经由摘要被固化为会话事实。
+- 切换模型后，下一次请求按新的 `providerID/modelID` 重新解析，自动换卡。
 - 路由表以插件源码（`character-routing-plugin.tar.gz` 内 `index.js`）为准，两级匹配：
   1. **modelID 优先**：模型家族名几乎总在 modelID 中，与转发渠道无关（GLM 可能挂在 `z-ai`，也可能挂在任意聚合渠道）。
   2. **providerID 兜底**：modelID 无法辨认家族时按 provider 常见命名匹配。
