@@ -16,6 +16,7 @@
 - `character/gemini.md`
 - `character/grok.md`
 - `character/hunyuan.md`
+- `character/mimo.md`
 - `character/default.md`
 
 ## 2. 模型路由机制（插件注入）
@@ -37,6 +38,7 @@
 | 千问 / Qwen | `qwen.md` | `qwen` |
 | MiniMax / 海螺 | `minimax.md` | `minimax`、`abab` |
 | 混元 / Hunyuan / Hy | `hunyuan.md` | `^hy\d`、`hunyuan` |
+| 小米 / MiMo | `mimo.md` | `mimo` |
 | Claude / Anthropic | `claude_s.md` | `claude` |
 | GPT / OpenAI | `gpt.md` | `gpt`、`^o\d` |
 | Gemini / Google | `gemini.md` | `gemini` |

@@ -74,7 +74,7 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
    opencode auth list
    ```
 
-   在 TUI 内执行 `/connect` 选择对应 provider 并粘贴 key，或设置环境变量（`BLSC_API_KEY`、`OPENKODO_API_KEY`、`COMMANDCODE_API_KEY`）。BLSC 与 OpenKodo 插件优先读取 OpenCode 存储的集成凭据，环境变量仅作自动化覆盖，不读取任何本地 key 文件。Command Code 插件还会复用 `~/.commandcode/auth.json` 中已有的 CLI 登录。
+   在 TUI 内执行 `/connect` 选择对应 integration（`BLSC`、`OpenKodo`、`CommandCode`）并粘贴 key，或设置环境变量（`BLSC_API_KEY`、`OPENKODO_API_KEY`、`COMMANDCODE_API_KEY`）。BLSC 与 OpenKodo 均通过 V2 `ctx.integration.transform` 注册了同名 integration；BLSC 优先读取服务器进程的 `BLSC_API_KEY` 再回退到存储的集成凭据，OpenKodo 则优先使用存储的凭据、环境变量兜底，二者都不读取任何本地 key 文件。Command Code 插件还会复用 `~/.commandcode/auth.json` 中已有的 CLI 登录。
 
 5. 重载并校验：
 
@@ -89,6 +89,7 @@ Windows 下 `~/.config/opencode` 即 `C:\Users\<用户名>\.config\opencode`。
 
 ### blsc
 
+- 通过 V2 `ctx.integration.transform` 注册 `blsc` integration（`key` 方法 label `BLSC API key`，`env` 方法 `BLSC_API_KEY`），provider 挂 `integrationID: "blsc"`，因此 `/connect` 中可见；密钥解析顺序为服务器进程环境变量 `BLSC_API_KEY` → 已激活的 `blsc` 集成凭据，不读取任何本地 key 文件。
 - 事实源是 `plugins/blsc/catalog.json`（当前 18 个模型），启动时不联网、不设定时器。
 - 手动维护使用 TUI 命令：`/blsc-sync`（dry-run）、`/blsc-sync update`（更新价格并删除已下线模型）、`/blsc-sync update <modelID>`（额外手工新增指定模型，需通过家族、chat 判定与探测请求）。
 - 价格只在命令执行时抓取，抓取失败的家族保留旧价格并标记 `costStatus: "stale"`。
